@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tính ngày nghỉ phép</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Tính ngày nghỉ phép</h1>
+
+    <form id="leave-form" data-testid="leave-form" novalidate>
+      <fieldset>
+        <legend>Quỹ phép năm</legend>
+        <div class="grid">
+          <label>Số ngày phép cơ bản
+            <input id="base-days" data-testid="base-days" type="number" min="0" step="0.5" value="12">
+          </label>
+          <label>Số năm làm việc
+            <input id="years-service" data-testid="years-service" type="number" min="0" value="0">
+          </label>
+          <label>Đã dùng trong năm
+            <input id="used-days" data-testid="used-days" type="number" min="0" step="0.5" value="0">
+          </label>
+        </div>
+        <p class="hint">Cứ đủ 5 năm làm việc được cộng thêm 1 ngày phép.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Thời gian nghỉ</legend>
+        <div class="grid">
+          <label>Từ ngày
+            <input id="start-date" data-testid="start-date" type="date" required>
+          </label>
+          <label>Đến ngày
+            <input id="end-date" data-testid="end-date" type="date" required>
+          </label>
+        </div>
+        <label class="check"><input id="start-half" data-testid="start-half" type="checkbox"> Ngày đầu chỉ nghỉ nửa ngày (buổi chiều)</label>
+        <label class="check"><input id="end-half" data-testid="end-half" type="checkbox"> Ngày cuối chỉ nghỉ nửa ngày (buổi sáng)</label>
+        <label class="check"><input id="work-saturday" data-testid="work-saturday" type="checkbox"> Thứ Bảy là ngày làm việc</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ngày lễ bổ sung</legend>
+        <label>Mỗi ngày dạng YYYY-MM-DD, cách nhau bởi dấu phẩy hoặc xuống dòng
+          <textarea id="holidays" data-testid="holidays" rows="2" placeholder="2027-02-05, 2027-02-08"></textarea>
+        </label>
+        <p class="hint">Đã tự trừ: 1/1, 30/4, 1/5, 2/9. Hãy thêm Tết Âm lịch, Giỗ Tổ và ngày nghỉ bù.</p>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="calc-btn" data-testid="calc-btn">Tính</button>
+        <button type="reset" id="reset-btn" data-testid="reset-btn" class="secondary">Nhập lại</button>
+      </div>
+    </form>
+
+    <p id="error" data-testid="error" class="error" role="alert" hidden></p>
+
+    <section id="result" data-testid="result" class="result" hidden aria-live="polite">
+      <h2>Kết quả</h2>
+      <table>
+        <tr><th>Tổng số ngày</th><td id="out-total" data-testid="out-total"></td></tr>
+        <tr><th>Ngày cuối tuần</th><td id="out-weekend" data-testid="out-weekend"></td></tr>
+        <tr><th>Ngày lễ</th><td id="out-holiday" data-testid="out-holiday"></td></tr>
+        <tr class="hl"><th>Số ngày phép cần dùng</th><td id="out-leave" data-testid="out-leave"></td></tr>
+        <tr><th>Tổng quỹ phép năm</th><td id="out-allowance" data-testid="out-allowance"></td></tr>
+        <tr class="hl"><th>Còn lại sau khi nghỉ</th><td id="out-remaining" data-testid="out-remaining"></td></tr>
+      </table>
+      <p id="status" data-testid="status" class="status"></p>
+    </section>
+  </main>
+
+  <script src="src/leave.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
