@@ -44,7 +44,7 @@ e2e/                Test end-to-end (Playwright)
 ```
 
 ## Quy trình QC với AI (VS Code)
-Bộ rule cho AI (GitHub Copilot, Claude Code…) theo 5 bước: test plan → test design → test cases → execute → bug report.
+Dự án được test: AI Gateway (nhận request và forward sang LiteLLM). Bộ rule cho AI (GitHub Copilot, Claude Code…) theo 5 bước: test plan → test design → test cases → execute → bug report.
 
 ```
 .github/copilot-instructions.md      Rule chung (output format, constraints)

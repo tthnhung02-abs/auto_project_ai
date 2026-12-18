@@ -21,10 +21,10 @@ description: "Rules for writing defect (bug) reports"
 ```
 
 ## Rules
-1. **Title:** `[Area] What is wrong + condition`, ≤ 100 characters (e.g. `[Calculation] Holiday on a weekday is counted as a leave day`).
-2. **Steps to reproduce:** numbered, one action per step, with the exact synthetic test data. First step states the start point (URL/page). Include related TC ID.
+1. **Title:** `[Area] What is wrong + condition`, ≤ 100 characters (e.g. `[Auth] Request with expired API key is forwarded to LiteLLM`).
+2. **Steps to reproduce:** numbered, one action per step, with the exact synthetic test data. First step states the start point (endpoint/environment). Include the request (method, path, headers with secrets masked, body). Include related TC ID.
 3. **Expected result:** taken from the business rules; cite the rule ID (e.g. `per BR-03`).
-4. **Actual result:** what actually happened, factual, including the exact displayed value or message. Add evidence path if available.
+4. **Actual result:** what actually happened, factual, including HTTP status, response body/error message, and whether the request reached LiteLLM (if known). Add evidence path if available.
 5. **Severity:** one of the values below, with a one-line reason.
    - `Critical` – blocks the main flow or gives a wrong result with no workaround.
    - `High` – wrong result for a main business rule; workaround exists.
@@ -32,4 +32,4 @@ description: "Rules for writing defect (bug) reports"
    - `Low` – cosmetic or text issue with no effect on the result.
    (Default scale until a template from the team replaces it.)
 6. One defect per report. Check existing files in `qc/05-defects/` for duplicates first.
-7. No real personal data in steps, data, or screenshots.
+7. No real personal data or real API keys/secrets in steps, data, logs, or screenshots.

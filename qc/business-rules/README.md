@@ -1,6 +1,6 @@
 # Business rules
 
-Đặt business rules của dự án vào thư mục này (ví dụ `leave-calculator.md`). AI chỉ dùng các file ở đây làm nguồn kết quả mong đợi.
+Đặt business rules của dự án vào thư mục này (ví dụ `ai-gateway.md`). AI chỉ dùng các file ở đây làm nguồn kết quả mong đợi.
 
 Quy ước: mỗi rule có ID riêng, không đổi, không tái sử dụng.
 
