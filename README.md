@@ -42,3 +42,18 @@ src/style.css       Giao diện
 tests/              Unit test
 e2e/                Test end-to-end (Playwright)
 ```
+
+## Quy trình QC với AI (VS Code)
+Dự án được test: AI Gateway (nhận request và forward sang LiteLLM). Bộ rule cho AI (GitHub Copilot, Claude Code…) theo 5 bước: test plan → test design → test cases → execute → bug report.
+
+```
+.github/copilot-instructions.md      Rule chung (output format, constraints)
+.github/instructions/0X-*.md         Rule từng bước (tự áp dụng theo thư mục qc/0X-*)
+.github/prompts/qc-*.prompt.md       Lệnh chat: /qc-test-plan, /qc-test-design, /qc-test-cases, /qc-execute, /qc-bug-report
+AGENTS.md, CLAUDE.md                 Trỏ các AI agent khác tới cùng bộ rule
+qc/business-rules/                   Business rules (nguồn duy nhất cho kết quả mong đợi)
+qc/templates/                        Template từng bước
+qc/01-test-plan/ … qc/05-defects/    Nơi lưu output từng bước
+```
+
+Cách dùng: mở repo trong VS Code, mở Copilot Chat (chế độ Agent), gõ `/qc-test-plan` và nhập tên feature, rồi lần lượt các bước tiếp theo.
